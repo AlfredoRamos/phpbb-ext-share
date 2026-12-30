@@ -1,5 +1,6 @@
 import postcssImport from 'postcss-import';
 import cssnano from 'cssnano';
+import defaultPreset from 'cssnano/presets/default';
 import autoprefixer from 'autoprefixer';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -12,13 +13,11 @@ export default {
 		postcssImport({ path: join(__dirname, 'scss') }),
 		autoprefixer(),
 		cssnano({
-			preset: [
-				'default',
-				{
-					discardComments: { removeAll: true },
-					normalizeString: { preferredQuote: 'single' },
-				},
-			],
+			preset: defaultPreset,
+			options: {
+				discardComments: { removeAll: true },
+				normalizeString: { preferredQuote: 'single' },
+			},
 		}),
 	],
 };

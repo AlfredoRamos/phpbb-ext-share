@@ -1,4 +1,6 @@
 {
+	"private": true,
+	"type": "module",
 	"browserslist": [
 		">= 1%",
 		"last 1 major version",
@@ -18,12 +20,13 @@
 		"build-templates": "node .github/scripts/build-templates.js",
 		"build": "npm run build-css && npm run build-js && npm run build-templates",
 		"build-dev": "npm run build && npm run lint-css",
+		"build-clean": "node .github/scripts/build-clean.js",
 		"lint-css": "npx stylelint '**/*.css' --fix"
 	},
 	"devDependencies": {
 		"autoprefixer": "^10.4.0",
-		"cssnano": "^9.0.1",
-		"glob": "^14.0.3",
+		"cssnano": "^10.3.0",
+		"glob": "^15.0.20",
 		"postcss": "^8.4.4",
 		"postcss-cli": "^12.0.0",
 		"postcss-import": "^17.0.0",
